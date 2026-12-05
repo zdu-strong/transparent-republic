@@ -125,22 +125,6 @@ This repository uses git as its version management tool.
 
 3. Use git gui to clone the source code.
 
-## `springboot`
-
-Use java, springboot and mysql to build back-end projects.
-
-## `react`
-
-Use typescript and react to build front-end projects.
-
-## `docker`
-
-Use docker and rockylinux to build docker images of all projects.
-
-## `react-cypress`
-
-use typescript and cypress to write end-to-end tests for react project
-
 ## `foundational-charter`
 
 Introduce the economic structure and legal design of the Transparent Republic.
