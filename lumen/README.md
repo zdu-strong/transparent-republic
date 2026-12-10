@@ -15,7 +15,7 @@ Document needs to be updated.<br/>
 
 Any individual can generate central currencies (CCUs) by contributing two currencies in pairs. For example, contributing USD and JPY yields CCU-USD-JPY. Contributing EUR and GBP yields CCU-EUR-GBP. The Transparent Republic periodically contributes some foreign currencies to ensure public access, and other countries or individuals are also free to contribute.<br/>
 
-Lumen automatically monitors currency stability and trends, generates a recommendation list, and allows the Transparent Republic to select a set of trustworthy central currencies to form the Lumen unit. Upon withdrawal, users receive a mix of these CCUs converted proportionally into the desired currency.<br/>
+Upon withdrawal, users receive a mix of these CCUs converted proportionally into the desired currency.<br/>
 
 ## Lumen Features
 
@@ -33,7 +33,7 @@ Philosophy, source code, currency quantities, CCU quantities, Lumen composition 
 
 ### Value Stability
 
-Each CCU is made from a fixed pair of currencies. Inflation in a single currency has limited impact. Lumen, as a combination of multiple CCUs, further dilutes risk.<br/>
+Each CCU is made from a fixed pair of currencies. Inflation in a single currency has limited impact.<br/>
 
 ### Simplicity
 
@@ -42,89 +42,6 @@ Lumen is easy to use and stable in value. It can be used for price tagging. Inte
 ### Floating Exchange Rates
 
 Exchange rates in Lumen are market-driven. High demand increases value.<br/>
-
-#### Paired Contribution
-
-##### Principle
-
-Contributions are made in pairs of equal value. Regardless of actual amount, they are treated as equal in value, establishing the contribution rate.<br/>
-First contribution (when pool is empty): Total currency amount becomes total CCUs, divided equally.<br/>
-Second contribution: Compare both currencies to determine the lower resulting CCUs. Multiply by 2 and divide equally.<br/>
-
-##### Example
-
-1. Initial Pool:<br/>
-0 USD, 0 JPY, 0 CCUs<br/>
-2. First Contribution:<br/>
-100 USD + 1000 JPY → 1100 CCUs (550 each)<br/>
-3. Second Contribution:<br/>
-3000 USD + 100 JPY<br/>
-USD: 16500 → 33000 CCUs<br/>
-JPY: 55 → 110 CCUs<br/>
-Final: 110 CCUs, split equally (55 each)<br/>
-5. Pool After:<br/>
-3100 USD (605 CCUs), 1100 JPY (605 CCUs)<br/>
-
-#### Paired Withdrawal
-
-##### Principle
-
-Withdraw CCUs proportionally from both currencies.<br/>
-
-##### Example
-
-1. Pool:<br/>
-100 USD (100 CCUs), 2000 JPY (200 CCUs)<br/>
-2. Withdraw 30 CCUs<br/>
-10 CCUs from USD → 10 USD<br/>
-20 CCUs from JPY → 200 JPY<br/>
-3. Pool After:<br/>
-90 USD (90 CCUs), 1800 JPY (180 CCUs)<br/>
-
-#### Exchange
-
-##### Principle
-
-Convert your currency into CCUs (Central Currency Units) based on the ratio of your currency amount to the total amount of that currency (your amount + existing amount in the pool).<br/>
-
-Then, use the obtained CCUs to exchange into the target currency by this rule:<br/>
-Target Currency Amount =<br/>
-Target currency in pool ×<br/>
-(Your CCUs) / (Your CCUs + existing CCUs of target currency)<br/>
-
-Finally:<br/>
-Add your currency into the pool;<br/>
-Deduct CCUs from your currency's CCU pool;<br/>
-Reduce the target currency in the pool by the exchanged amount;<br/>
-Add the used CCUs to the target currency's CCU pool.<br/>
-
-##### Example
-
-1. Suppose the pool contains:<br/>
-100 USD (100 CCUs) and 1000 JPY (100 CCUs)<br/>
-2. Now you want to convert 1000 JPY to USD.<br/>
-3. Convert 1000 JPY into CCUs:<br/>
-100 CCUs × 1000 / (1000 + 1000) = 50 CCUs<br/>
-4. Convert 50 CCUs into USD:<br/>
-100 USD × 50 / (100 + 50) = 33.33 USD<br/>
-5. After exchange, the pool becomes:<br/>
-66.67 USD (150 CCUs)<br/>
-2000 JPY (50 CCUs)<br/>
-
-#### 🌍The Joint Central Currency Unit — also referred to as Lumen.
-
-##### Principle
-
-Composed of multiple currencies, they are converted into a specific amount of central currency upon injection.<br/>
-
-During the injection period:<br/>
-The currency with the smallest quantity among all the participating currencies is used as the benchmark for the central currency, which is then used to calculate the amount of central currency that each currency can generate.<br/>
-
-During the withdrawal process:<br/>
-Directly calculate the quantity of currencies that the central currency can be converted into.<br/>
-
-During the exchange process:<br/>
-Convert the injected currency into the central currency, and then convert the central currency into the target currency.<br/>
 
 ## Functions
 
