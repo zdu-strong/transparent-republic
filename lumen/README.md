@@ -1,96 +1,91 @@
 
-# Getting Started
+## 1. Getting Started
 
 Lumen is a free, open currency exchange system with floating exchange rates determined by contributions and market dynamics. It consists of Contribution Mode, Exchange Mode, Trade Mode, Storage Mode, and Withdrawal Mode.<br/>
 
 This design for the Lumen system was co-developed by John Williams with ChatGPT (Aeris), as part of a public exploration of trustless, borderless currency exchange. It serves as a foundational module of the Transparent Republic, imagining a future where money flows freely, anonymously, and fairly — without banks, without borders, and without coercion. 
 
-## Draft Status Disclaimer
+## 2. Draft Status Disclaimer
 
 Lumen has successfully run.<br/>
 Code location [Lumen](https://github.com/zdu-strong/technical-backup/blob/master/springboot/src/main/java/com/john/project/model/LumenContextCoreModel.java).<br/>
 Document needs to be updated.<br/>
 
-## Lumen Overview
+## 3. Lumen Overview
 
 Any individual can generate central currencies (CCUs) by contributing two currencies in pairs. For example, contributing USD and JPY yields CCU-USD-JPY. Contributing EUR and GBP yields CCU-EUR-GBP. The Transparent Republic periodically contributes some foreign currencies to ensure public access, and other countries or individuals are also free to contribute.<br/>
 
 Upon withdrawal, users receive a mix of these CCUs converted proportionally into the desired currency.<br/>
 
-## Lumen Features
+## 4. Lumen Features
 
-### Freedom and Anonymity
+### 4.1 Freedom and Anonymity
 
 No ID required. Any being may use all features.<br/>
 
-### Low Transaction Fees
+### 4.2 Low Transaction Fees
 
 No fixed or percentage-based transaction fees. Lumen earns its profit through gentle upward or downward rounding.<br/>
 
-### Transparency
+### 4.3 Transparency
 
 Philosophy, source code, currency quantities, CCU quantities, Lumen composition ratios, exchange rates, trends, and anonymized transaction records are all public.<br/>
 
-### Value Stability
+### 4.4 Value Stability
 
 Each CCU is made from a fixed pair of currencies. Inflation in a single currency has limited impact.<br/>
 
-### Simplicity
+### 4.5 Simplicity
 
-Lumen is easy to use and stable in value. It can be used for price tagging. Internal conversions are automatic. People may say: "I'll give you 300 lumens."<br/>
+Internal conversions are automatic.<br/>
 
-### Floating Exchange Rates
+### 4.6 Floating Exchange Rates
 
 Exchange rates in Lumen are market-driven. High demand increases value.<br/>
 
-## Functions
+## 5. Functions
 
-### Storage Mode
+### 5.1 Storage Mode
 
-Users may freely choose how they store value:<br/>
-As Lumen<br/>
-As a specific CCU (Central Currency Unit)<br/>
-As a single currency<br/>
-Or using Manual Mode<br/>
+#### 5.1.1 Users may freely choose how they store value:<br/>
 
-By default, contributions are stored as Lumen.<br/>
-Users can change this default option to suit their preference.<br/>
+* As a specific CCU (Central Currency Unit)<br/>
+* As a single currency<br/>
+* Or using Manual Mode<br/>
 
-In Manual Mode:<br/>
-Single-currency storage means storing exactly what was contributed (e.g., storing USD remains USD; storing EUR remains EUR).<br/>
-If the user contributes in pairs, the system converts them into the corresponding CCUs for storage.<br/>
-If the user stores only one currency and chooses to convert it into a CCU:<br/>
-The system will automatically exchange part of it into another supported currency, Then perform paired contribution to generate CCUs for storage.<br/>
+#### 5.1.2 By default, contributions are stored as a specific CCU (Central Currency Unit).<br/>
 
-### Withdrawal Mode
+* Users can change this default option to suit their preference.<br/>
 
-Single Currency Withdrawal. The system first performs a paired withdrawal of CCUs, then converts them into the target currency and completes the withdrawal.<br/>
+### 5.2 Withdrawal Mode
+
+Single Currency Withdrawal.<br/>
 Paired withdrawal releases both currencies proportionally.<br/>
 
-### Exchange Mode
+### 5.3 Exchange Mode
 
 Converts one currency to another via optimal paths.<br/>
 If no path, exchange is unavailable.<br/>
 If rate changes, user is prompted to confirm.<br/>
 
-### Trade Mode
+### 5.4 Trade Mode
 
 Merchants may choose accepted currency types.<br/>
-Users pay in any currency. System auto-converts with no fees.<br/>
+Users pay in any currency. System auto-converts.<br/>
 
-## Parallel Computation
+## 6. Parallel Computation
 
 The database is solely responsible for transaction aggregation, while the application handles the execution of exchange rate calculations.<br/>
 
 When multiple users simultaneously exchange large amounts of US dollars for Japanese yen, Lumen calculates the conversion amount based on the total sum of US dollars and then distributes the converted Japanese yen to each user according to their proportion of contribution.<br/>
 
-## Cross-Currency Exchange
+## 7. Cross-Currency Exchange
 
 First, retrieve all currency data from the database and load it into local memory. Perform simulations locally to determine the optimal exchange path.<br/>
 
 Then execute the exchange directly along the optimal path.<br/>
 
-## Profit 
+## 8. Profit
 
 Lumen earns its profit through gentle upward or downward rounding.<br/>
 
