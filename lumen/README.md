@@ -9,7 +9,6 @@ This design for the Lumen system was co-developed by John Williams with ChatGPT 
 
 Lumen has successfully run.<br/>
 Code location [Lumen](https://github.com/zdu-strong/technical-backup/blob/master/springboot/src/main/java/com/john/project/model/LumenContextCoreModel.java).<br/>
-Document needs to be updated.<br/>
 
 ## 3. Lumen Overview
 
