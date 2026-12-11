@@ -249,10 +249,11 @@ For small transactions, the rounding precision can be reduced to optimize profit
 
             // Calculate the portion of CCU that is ready for immediate use.
             if (NumberUtil.isGreater(obtainTargetCcuBalanceSecond, BigDecimal.ZERO)) {
-                var ccuBalanceOfBase = targetCcuBalance.add(obtainTargetCcuBalance);
                 var totalCcuBalanceSecond = totalCcuBalance
                         .add(obtainSourceCcuBalance)
                         .add(obtainTargetCcuBalance);
+                var ccuBalanceOfBase = targetCcuBalance.add(obtainTargetCcuBalance)
+                        .min(totalCcuBalanceSecond.divide(BigDecimal.TWO, 6, RoundingMode.FLOOR));
                 var surplusCcuBalance = ccuBalanceOfBase.multiply(new BigDecimal(3))
                         .subtract(totalCcuBalanceSecond)
                         .max(BigDecimal.ZERO);
