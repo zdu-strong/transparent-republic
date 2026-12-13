@@ -187,7 +187,8 @@ For small transactions, the rounding precision can be reduced to optimize profit
                 return BigDecimal.ZERO;
             }
 
-            var obtainTargetCurrencyBalance = targetCurrencyBalance.multiply(ccuBalance)
+            var obtainTargetCurrencyBalance = targetCurrencyBalance
+                    .multiply(ccuBalance)
                     .multiply(BigDecimal.TWO)
                     .divide(ccuBalance.add(totalCcuBalance), 6, RoundingMode.FLOOR);
 
@@ -268,7 +269,7 @@ For small transactions, the rounding precision can be reduced to optimize profit
             if (NumberUtil.isGreater(obtainTargetCcuBalanceSecond, BigDecimal.ZERO)) {
                 var obtainTargetCcuBalanceFourth = sourceCcuBalance.add(obtainSourceCcuBalance)
                         .subtract(targetCcuBalance.add(obtainTargetCcuBalance))
-                        .add(targetCcuBalance.add(obtainTargetCcuBalance).divide(new BigDecimal(10), 6, RoundingMode.FLOOR))
+                        .add(targetCcuBalance.add(obtainTargetCcuBalance).multiply(new BigDecimal("0.1")))
                         .max(BigDecimal.ZERO)
                         .min(obtainTargetCcuBalanceSecond);
                 obtainTargetCcuBalanceThird = obtainTargetCcuBalanceSecond.subtract(obtainTargetCcuBalanceFourth);
