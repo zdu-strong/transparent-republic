@@ -134,7 +134,7 @@ For small transactions, the rounding precision can be reduced to optimize profit
         private LumenCurrencyModel japan;
 
         public BigDecimal injectPair(BigDecimal sourceUsdCurrencyBalanceForInput, BigDecimal targetJapanCurrencyBalanceForInput) {
-            var lumenCcuBalanceModel = getCcuBalanceBeGenerate(usd, sourceUsdCurrencyBalanceForInput, japan, targetJapanCurrencyBalanceForInput);
+            var lumenCcuBalanceModel = getCcuBalanceBeGenerate(usd, sourceUsdCurrencyBalanceForInput, japan, targetJapanCurrencyBalanceForInput, false);
 
             this.addCcuToList(lumenCcuBalanceModel);
 
@@ -163,8 +163,12 @@ For small transactions, the rounding precision can be reduced to optimize profit
         }
 
         public BigDecimal exchange(LumenCurrencyModel sourceCurrency, BigDecimal sourceCurrencyBalanceForExchange) {
-            var obtainSourceCcuBalance = this.inject(sourceCurrency, sourceCurrencyBalanceForExchange);
+            // Obtain CCU after injection
             var targetCurrency = getTargetCurrency(sourceCurrency);
+            var lumenCcuBalanceModelFirst = getCcuBalanceBeGenerate(sourceCurrency, sourceCurrencyBalanceForExchange, targetCurrency, BigDecimal.ZERO, true);
+            this.addCcuToList(lumenCcuBalanceModelFirst);
+            var obtainSourceCcuBalance = getCcuBalance(sourceCurrency, lumenCcuBalanceModelFirst);
+
             var targetCurrencyBalance = getCurrencyBalance(targetCurrency);
             var totalCcuBalance = getTotalCcuBalance();
 
@@ -172,13 +176,14 @@ For small transactions, the rounding precision can be reduced to optimize profit
                 return BigDecimal.ZERO;
             }
 
+            // Use CCU to exchange currency
             var obtainTargetCurrencyBalance = targetCurrencyBalance
                     .multiply(obtainSourceCcuBalance)
                     .multiply(BigDecimal.TWO)
                     .divide(obtainSourceCcuBalance.add(totalCcuBalance), 6, RoundingMode.FLOOR);
 
-            var lumenCcuBalanceModel = this.getLumenCcuBalanceModel(sourceCurrency, BigDecimal.ZERO, targetCurrency, obtainTargetCurrencyBalance.negate(), obtainSourceCcuBalance.negate());
-            this.addCcuToList(lumenCcuBalanceModel);
+            var lumenCcuBalanceModelSecond = this.getLumenCcuBalanceModel(sourceCurrency, BigDecimal.ZERO, targetCurrency, obtainTargetCurrencyBalance.negate(), obtainSourceCcuBalance.negate());
+            this.addCcuToList(lumenCcuBalanceModelSecond);
 
             return obtainTargetCurrencyBalance;
         }
@@ -223,7 +228,7 @@ For small transactions, the rounding precision can be reduced to optimize profit
             return balance.getJapanCcuBalance();
         }
 
-        private LumenCcuBalanceModel getCcuBalanceBeGenerate(LumenCurrencyModel sourceCurrency, BigDecimal sourceCurrencyBalanceForInput, LumenCurrencyModel targetCurrency, BigDecimal targetCurrencyBalanceForInput) {
+        private LumenCcuBalanceModel getCcuBalanceBeGenerate(LumenCurrencyModel sourceCurrency, BigDecimal sourceCurrencyBalanceForInput, LumenCurrencyModel targetCurrency, BigDecimal targetCurrencyBalanceForInput, boolean isExchange) {
             var sourceCurrencyBalance = getCurrencyBalance(sourceCurrency);
             var targetCurrencyBalance = getCurrencyBalance(targetCurrency);
             var sourceCcuBalance = getCcuBalance(sourceCurrency);
@@ -249,7 +254,7 @@ For small transactions, the rounding precision can be reduced to optimize profit
                     .divide(targetCurrencyBalance.multiply(BigDecimal.TWO), 6, RoundingMode.FLOOR);
 
             if (NumberUtil.isLess(obtainTargetCcuBalanceFirst, obtainSourceCcuBalanceFirst)) {
-                return getCcuBalanceBeGenerate(targetCurrency, targetCurrencyBalanceForInput, sourceCurrency, sourceCurrencyBalanceForInput);
+                return getCcuBalanceBeGenerate(targetCurrency, targetCurrencyBalanceForInput, sourceCurrency, sourceCurrencyBalanceForInput, isExchange);
             }
 
             if (NumberUtil.equals(obtainTargetCcuBalanceFirst, BigDecimal.ZERO)) {
@@ -267,13 +272,17 @@ For small transactions, the rounding precision can be reduced to optimize profit
             // Calculate the portion of CCU that is ready for immediate use.
             var obtainTargetCcuBalanceThird = BigDecimal.ZERO;
             if (NumberUtil.isGreater(obtainTargetCcuBalanceSecond, BigDecimal.ZERO)) {
-                var targetCurrencyBalanceForInputSecond = targetCurrencyBalanceForInput
-                        .multiply(obtainTargetCcuBalanceSecond)
-                        .divide(obtainTargetCcuBalanceFirst, 6, RoundingMode.FLOOR);
-                var obtainTargetCcuBalanceFourth = targetCurrencyBalanceForInputSecond
-                        .multiply(targetCcuBalance.add(obtainTargetCcuBalance))
-                        .divide(targetCurrencyBalance.add(targetCurrencyBalanceForInput)
-                                .subtract(targetCurrencyBalanceForInputSecond), 6, RoundingMode.FLOOR);
+                var obtainTargetCcuBalanceFourth = obtainTargetCcuBalanceSecond;
+                if (!isExchange && NumberUtil.isLess(targetCcuBalance.add(obtainTargetCcuBalance), sourceCcuBalance.add(obtainSourceCcuBalance))) {
+                    var targetCurrencyBalanceForInputSecond = targetCurrencyBalanceForInput
+                            .multiply(obtainTargetCcuBalanceSecond)
+                            .divide(obtainTargetCcuBalanceFirst, 6, RoundingMode.FLOOR);
+                    obtainTargetCcuBalanceFourth = targetCurrencyBalanceForInputSecond
+                            .multiply(targetCcuBalance.add(obtainTargetCcuBalance))
+                            .divide(targetCurrencyBalance.add(targetCurrencyBalanceForInput)
+                                    .subtract(targetCurrencyBalanceForInputSecond), 6, RoundingMode.FLOOR);
+                }
+
                 var obtainTargetCcuBalanceFifth = sourceCcuBalance.add(obtainSourceCcuBalance)
                         .subtract(targetCcuBalance.add(obtainTargetCcuBalance))
                         .add(targetCcuBalance.add(obtainTargetCcuBalance).multiply(new BigDecimal("0.1")))
@@ -398,6 +407,14 @@ For small transactions, the rounding precision can be reduced to optimize profit
                 return getUsdCcuBalance();
             } else {
                 return getJapanCcuBalance();
+            }
+        }
+
+        private BigDecimal getCcuBalance(LumenCurrencyModel lumenCurrencyModel, LumenCcuBalanceModel lumenCcuBalanceModel) {
+            if (StringUtils.equals(usd.getId(), lumenCurrencyModel.getId())) {
+                return lumenCcuBalanceModel.getUsdCcuBalance();
+            } else {
+                return lumenCcuBalanceModel.getJapanCcuBalance();
             }
         }
 
