@@ -271,13 +271,13 @@ For small transactions, the rounding precision can be reduced to optimize profit
 
             // Calculate the portion of CCU that is ready for immediate use.
             var obtainTargetCcuBalanceThird = BigDecimal.ZERO;
-            if (NumberUtil.isGreater(obtainTargetCcuBalanceSecond, BigDecimal.ZERO)) {
-                var tempObtainTargetCcuBalance = obtainTargetCcuBalance;
-                var obtainTargetCcuBalanceFourth = Optional.of(sourceCcuBalance.add(obtainSourceCcuBalance))
-                        .map(s -> s.subtract(targetCcuBalance.add(tempObtainTargetCcuBalance)))
-                        .map(s -> isExchange ? s.add(targetCcuBalance.add(tempObtainTargetCcuBalance).multiply(new BigDecimal("0.1"))) : s)
-                        .map(s -> s.max(BigDecimal.ZERO).min(obtainTargetCcuBalanceSecond).setScale(6, RoundingMode.FLOOR))
-                        .get();
+            if (NumberUtil.isGreater(obtainTargetCcuBalanceSecond, BigDecimal.ZERO) && isExchange) {
+                var obtainTargetCcuBalanceFourth = sourceCcuBalance.add(obtainSourceCcuBalance)
+                        .subtract(targetCcuBalance.add(obtainTargetCcuBalance))
+                        .add(targetCcuBalance.add(obtainTargetCcuBalance).multiply(new BigDecimal("0.1")))
+                        .max(BigDecimal.ZERO)
+                        .min(obtainTargetCcuBalanceSecond)
+                        .setScale(6, RoundingMode.FLOOR);
                 obtainTargetCcuBalanceThird = obtainTargetCcuBalanceSecond.subtract(obtainTargetCcuBalanceFourth);
                 obtainTargetCcuBalance = obtainTargetCcuBalance.add(obtainTargetCcuBalanceFourth);
             }
