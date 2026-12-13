@@ -178,6 +178,9 @@ For small transactions, the rounding precision can be reduced to optimize profit
             var sourceCurrency = getTargetCurrency(targetCurrency);
             var targetCurrencyBalance = getCurrencyBalance(targetCurrency);
             var totalCcuBalance = getTotalCcuBalance();
+            var sourceCcuBalance = getCcuBalance(sourceCurrency);
+            var targetCcuBalance = getCcuBalance(targetCurrency);
+            var obtainTargetCurrencyBalance = BigDecimal.ZERO;
 
             checkLumenCcuBalance();
             checkCcuBalanceGreaterThanOrEqualZero(ccuBalance);
@@ -187,7 +190,31 @@ For small transactions, the rounding precision can be reduced to optimize profit
                 return BigDecimal.ZERO;
             }
 
-            var obtainTargetCurrencyBalance = targetCurrencyBalance.multiply(ccuBalance).multiply(BigDecimal.TWO).divide(ccuBalance.add(totalCcuBalance), 6, RoundingMode.FLOOR);
+            var obtainTargetCurrencyBalanceFirst = targetCurrencyBalance;
+            var obtainTargetCcuBalanceFirst = ccuBalance;
+            if (NumberUtil.isGreater(targetCcuBalance, sourceCcuBalance)) {
+                var obtainTargetCcuBalanceSecond = targetCcuBalance
+                        .subtract(sourceCcuBalance)
+                        .min(ccuBalance);
+                var obtainTargetCurrencyBalanceSecond = targetCurrencyBalance
+                        .multiply(obtainTargetCcuBalanceSecond)
+                        .divide(targetCcuBalance, 6, RoundingMode.FLOOR);
+                obtainTargetCurrencyBalanceFirst = targetCurrencyBalance.subtract(obtainTargetCurrencyBalanceSecond);
+                obtainTargetCcuBalanceFirst = ccuBalance.subtract(obtainTargetCcuBalanceSecond);
+                obtainTargetCurrencyBalance = obtainTargetCurrencyBalance.add(obtainTargetCurrencyBalanceSecond);
+            }
+
+            if (NumberUtil.isGreater(obtainTargetCcuBalanceFirst, BigDecimal.ZERO)) {
+                var obtainTargetCurrencyBalanceThird = obtainTargetCurrencyBalanceFirst
+                        .multiply(obtainTargetCcuBalanceFirst)
+                        .multiply(BigDecimal.TWO)
+                        .divide(obtainTargetCcuBalanceFirst
+                                .add(totalCcuBalance)
+                                .add(obtainTargetCcuBalanceFirst)
+                                .subtract(ccuBalance), 6, RoundingMode.FLOOR);
+                obtainTargetCurrencyBalance = obtainTargetCurrencyBalance.add(obtainTargetCurrencyBalanceThird);
+            }
+
             var lumenCcuBalanceModel = this.getLumenCcuBalanceModel(sourceCurrency, BigDecimal.ZERO, targetCurrency, obtainTargetCurrencyBalance.negate(), ccuBalance.negate());
             this.addCcuToList(lumenCcuBalanceModel);
 
