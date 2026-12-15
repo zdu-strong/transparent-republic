@@ -100,6 +100,17 @@ Therefore, users who trade frequently, rather than users who transfer large amou
 
 For small transactions, the rounding precision can be reduced to optimize profitability while minimizing the effect on users.<br/>
 
+## 9. The anchor currency
+
+Lumen officially recommends a fiat currency as the anchor currency — not as a requirement, only as a recommendation. Users can voluntarily pair the anchor currency into every currency pair they supply, increasing the depth of the exchange pools and reducing the number of conversion hops.<br/>
+
+When executing an exchange, Lumen first searches for the optimal path among first-order and second-order exchange routes. If one exists, it stops searching further.<br/>
+
+For example, suppose a user wants to exchange euros for Japanese yen:<br/>
+
+* **First-order exchange:** A direct swap between euros and yen.<br/>
+
+* **Second-order exchange:** Swapping euros for US dollars, then swapping those US dollars for yen.<br/>
 
 ## 9. Code<br/>
 
