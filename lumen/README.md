@@ -72,7 +72,6 @@ If rate changes, user is prompted to confirm.<br/>
 Merchants may choose accepted currency types.<br/>
 Users pay in any currency. System auto-converts.<br/>
 
-
 ## 6. The Anchor Currency
 
 Lumen officially recommends one fiat currency as the anchor currency. This is a recommendation, not a requirement.<br/>
