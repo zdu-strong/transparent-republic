@@ -103,18 +103,6 @@ The anchor is not hard-coded into the protocol. Because Lumen always chooses the
 
 Lumen does not mint an anchor currency of its own. A currency created from nothing carries no economic backing and would require everyone to trust a new issuer. Countries also have no reason to hand control of their own money to a third party. A fiat currency already carries the trust of a real economy, so Lumen does not need to create trust. It only needs to point to it.<br/>
 
-## 6. The anchor currency
-
-Lumen officially recommends a fiat currency as the anchor currency — not as a requirement, only as a recommendation. Users can voluntarily pair the anchor currency into every currency pair they supply, increasing the depth of the exchange pools and reducing the number of conversion hops.<br/>
-
-When executing an exchange, Lumen first searches for the optimal path among first-order and second-order exchange routes. If one exists, it stops searching further.<br/>
-
-For example, suppose a user wants to exchange euros for Japanese yen:<br/>
-
-* **First-order exchange:** A direct swap between euros and yen.<br/>
-
-* **Second-order exchange:** Swapping euros for US dollars, then swapping those US dollars for yen.<br/>
-
 ## 7. Cross-Currency Exchange
 
 First, retrieve all currency data from the database and load it into local memory. Perform simulations locally to determine the optimal exchange path.<br/>
