@@ -78,6 +78,18 @@ The database is solely responsible for transaction aggregation, while the applic
 
 When multiple users simultaneously exchange large amounts of US dollars for Japanese yen, Lumen calculates the conversion amount based on the total sum of US dollars and then distributes the converted Japanese yen to each user according to their proportion of contribution.<br/>
 
+## 7. The anchor currency
+
+Lumen officially recommends a fiat currency as the anchor currency — not as a requirement, only as a recommendation. Users can voluntarily pair the anchor currency into every currency pair they supply, increasing the depth of the exchange pools and reducing the number of conversion hops.<br/>
+
+When executing an exchange, Lumen first searches for the optimal path among first-order and second-order exchange routes. If one exists, it stops searching further.<br/>
+
+For example, suppose a user wants to exchange euros for Japanese yen:<br/>
+
+* **First-order exchange:** A direct swap between euros and yen.<br/>
+
+* **Second-order exchange:** Swapping euros for US dollars, then swapping those US dollars for yen.<br/>
+
 ## 7. Cross-Currency Exchange
 
 First, retrieve all currency data from the database and load it into local memory. Perform simulations locally to determine the optimal exchange path.<br/>
@@ -99,18 +111,6 @@ Lumen does not charge a fixed percentage-based fee. Even wealthy users transferr
 Therefore, users who trade frequently, rather than users who transfer large amounts, are the primary source of Lumen’s profit.<br/>
 
 For small transactions, the rounding precision can be reduced to optimize profitability while minimizing the effect on users.<br/>
-
-## 9. The anchor currency
-
-Lumen officially recommends a fiat currency as the anchor currency — not as a requirement, only as a recommendation. Users can voluntarily pair the anchor currency into every currency pair they supply, increasing the depth of the exchange pools and reducing the number of conversion hops.<br/>
-
-When executing an exchange, Lumen first searches for the optimal path among first-order and second-order exchange routes. If one exists, it stops searching further.<br/>
-
-For example, suppose a user wants to exchange euros for Japanese yen:<br/>
-
-* **First-order exchange:** A direct swap between euros and yen.<br/>
-
-* **Second-order exchange:** Swapping euros for US dollars, then swapping those US dollars for yen.<br/>
 
 ## 9. Code<br/>
 
