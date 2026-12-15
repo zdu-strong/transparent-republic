@@ -72,6 +72,37 @@ If rate changes, user is prompted to confirm.<br/>
 Merchants may choose accepted currency types.<br/>
 Users pay in any currency. System auto-converts.<br/>
 
+
+## 6. The Anchor Currency
+
+Lumen officially recommends one fiat currency as the anchor currency. This is a recommendation, not a requirement.<br/>
+
+### 6.1 Why Recommend an Anchor
+
+Without a shared reference point, everyone would pair currencies in their own way, and liquidity would be scattered across many shallow pools. A single official recommendation gives participants a common focal point without needing to negotiate: it lets consensus form on its own.<br/>
+
+### 6.2 How It Works
+
+Users are encouraged to maintain at least one pool that pairs the anchor currency with the currency they supply. Beyond that, they are free to provide any other pairs they like.<br/>
+
+This gives Lumen a guaranteed fallback: every currency is connected to the anchor, so any currency can reach any other in at most two exchanges. Additional pairs are optional, and each one only makes routes shorter and cheaper.<br/>
+
+When executing an exchange, Lumen first searches for the optimal path among first-order and second-order routes. If one exists, it stops searching further.<br/>
+
+For example, suppose a user wants to exchange euros for Japanese yen:<br/>
+
+* **First-order exchange:** A direct swap between euros and yen.<br/>
+
+* **Second-order exchange:** Swapping euros for the anchor currency, then swapping the anchor currency for yen.<br/>
+
+### 6.3 Replaceable by Design
+
+The anchor is not hard-coded into the protocol. Because Lumen always chooses the best available path, no code change is needed to switch anchors. If the recommended currency loses its credibility, for example because its issuing country fails, the official recommendation can simply point to another fiat currency such as USD. Participants then deepen the pools paired with the new anchor, and routes shift toward it naturally.<br/>
+
+### 6.4 Why a Fiat Currency
+
+Lumen does not mint an anchor currency of its own. A currency created from nothing carries no economic backing and would require everyone to trust a new issuer. Countries also have no reason to hand control of their own money to a third party. A fiat currency already carries the trust of a real economy, so Lumen does not need to create trust. It only needs to point to it.<br/>
+
 ## 6. The anchor currency
 
 Lumen officially recommends a fiat currency as the anchor currency — not as a requirement, only as a recommendation. Users can voluntarily pair the anchor currency into every currency pair they supply, increasing the depth of the exchange pools and reducing the number of conversion hops.<br/>
