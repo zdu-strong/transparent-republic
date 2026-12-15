@@ -99,10 +99,6 @@ For example, suppose a user wants to exchange euros for Japanese yen:<br/>
 
 The anchor is not hard-coded into the protocol. Because Lumen always chooses the best available path, no code change is needed to switch anchors. If the recommended currency loses its credibility, for example because its issuing country fails, the official recommendation can simply point to another fiat currency such as USD. Participants then deepen the pools paired with the new anchor, and routes shift toward it naturally.<br/>
 
-### 6.4 Why a Fiat Currency
-
-Lumen does not mint an anchor currency of its own. A currency created from nothing carries no economic backing and would require everyone to trust a new issuer. Countries also have no reason to hand control of their own money to a third party. A fiat currency already carries the trust of a real economy, so Lumen does not need to create trust. It only needs to point to it.<br/>
-
 ## 7. Cross-Currency Exchange
 
 First, retrieve all currency data from the database and load it into local memory. Perform simulations locally to determine the optimal exchange path.<br/>
