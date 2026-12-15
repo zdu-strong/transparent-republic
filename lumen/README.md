@@ -52,7 +52,7 @@ Exchange rates in Lumen are market-driven. High demand increases value.<br/>
 * As a single currency<br/>
 * Or using Manual Mode<br/>
 
-#### 5.1.2 By default, contributions are stored as a specific CCU (Central Currency Unit).<br/>
+#### 5.1.2 By default, any money a user receives from a third party is automatically converted into a designated fiat currency..<br/>
 
 * Users can change this default option to suit their preference.<br/>
 
@@ -72,13 +72,7 @@ If rate changes, user is prompted to confirm.<br/>
 Merchants may choose accepted currency types.<br/>
 Users pay in any currency. System auto-converts.<br/>
 
-## 6. Parallel Computation
-
-The database is solely responsible for transaction aggregation, while the application handles the execution of exchange rate calculations.<br/>
-
-When multiple users simultaneously exchange large amounts of US dollars for Japanese yen, Lumen calculates the conversion amount based on the total sum of US dollars and then distributes the converted Japanese yen to each user according to their proportion of contribution.<br/>
-
-## 7. The anchor currency
+## 6. The anchor currency
 
 Lumen officially recommends a fiat currency as the anchor currency — not as a requirement, only as a recommendation. Users can voluntarily pair the anchor currency into every currency pair they supply, increasing the depth of the exchange pools and reducing the number of conversion hops.<br/>
 
@@ -96,7 +90,13 @@ First, retrieve all currency data from the database and load it into local memor
 
 Then execute the exchange directly along the optimal path.<br/>
 
-## 8. Profit
+## 8. Parallel Computation
+
+The database is solely responsible for transaction aggregation, while the application handles the execution of exchange rate calculations.<br/>
+
+When multiple users simultaneously exchange large amounts of US dollars for Japanese yen, Lumen calculates the conversion amount based on the total sum of US dollars and then distributes the converted Japanese yen to each user according to their proportion of contribution.<br/>
+
+## 9. Profit
 
 Lumen earns its profit through gentle upward or downward rounding.<br/>
 
@@ -112,7 +112,7 @@ Therefore, users who trade frequently, rather than users who transfer large amou
 
 For small transactions, the rounding precision can be reduced to optimize profitability while minimizing the effect on users.<br/>
 
-## 9. Code<br/>
+## 10. Code<br/>
 
     package com.john.project.model;
 
