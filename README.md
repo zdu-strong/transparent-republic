@@ -14,6 +14,8 @@ The Transparent Republic is a post-democratic governance model that replaces cen
 
 Each citizen resides within their respective governance region.<br/>
 
+Voting for an incumbent National Supervisory Council member or canceling a vote for an incumbent National Supervisory Council member changes the voting weight immediately.<br/>
+
 Hold only four powers:<br/>
 
 ✅ The power to elect the National Supervisory Council and the Governance Region Supervisory Council.<br/>
