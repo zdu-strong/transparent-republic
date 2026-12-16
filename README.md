@@ -41,6 +41,8 @@ In the first round, if the candidate in first place receives more votes than the
 
 In the second round, voting is held between the winner of the first round and maintaining the incumbent official. If the winner of the first round receives more votes than the total of the votes for maintaining the incumbent and the number of non-votes, the second round of the election succeeds.<br/>
 
+Abstentions refer to National Supervisory Council members forfeiting their vote being counted, whereas citizens not voting are not counted.<br/>
+
 Hold only two powers:<br/>
 
 ✅ To appoint key national officials — including the President, Supreme Court Justices, Military Commanders, and National Budget Teams.<br/>
