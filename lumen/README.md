@@ -190,6 +190,7 @@ For small transactions, the rounding precision can be reduced to optimize profit
         public BigDecimal exchange(LumenCurrencyModel sourceCurrency, BigDecimal sourceCurrencyBalanceForExchange) {
             var targetCurrency = getTargetCurrency(sourceCurrency);
             var sourceCcuBalance = getCcuBalance(sourceCurrency);
+            var targetCcuBalance = getCcuBalance(targetCurrency);
             var targetCurrencyBalance = getCurrencyBalance(targetCurrency);
 
             // Obtain CCU after injection
@@ -202,9 +203,18 @@ For small transactions, the rounding precision can be reduced to optimize profit
             }
 
             // Use CCU to exchange currency
-            var obtainTargetCurrencyBalance = targetCurrencyBalance
-                    .multiply(obtainSourceCcuBalance)
-                    .divide(sourceCcuBalance.add(obtainSourceCcuBalance), 6, RoundingMode.FLOOR);
+            var obtainTargetCurrencyBalance = BigDecimal.ZERO;
+
+            if (NumberUtil.isLess(targetCcuBalance.multiply(new BigDecimal("1.1")), sourceCcuBalance)) {
+                obtainTargetCurrencyBalance = targetCurrencyBalance
+                        .multiply(obtainSourceCcuBalance)
+                        .divide(obtainSourceCcuBalance.add(sourceCcuBalance), 6, RoundingMode.FLOOR);
+            } else {
+                obtainTargetCurrencyBalance = targetCurrencyBalance
+                        .multiply(obtainSourceCcuBalance)
+                        .multiply(BigDecimal.TWO)
+                        .divide(obtainSourceCcuBalance.multiply(BigDecimal.TWO).add(sourceCcuBalance).add(targetCcuBalance), 6, RoundingMode.FLOOR);
+            }
 
             var lumenCcuBalanceModelSecond = this.getLumenCcuBalanceModel(sourceCurrency, BigDecimal.ZERO, targetCurrency, obtainTargetCurrencyBalance.negate(), obtainSourceCcuBalance.negate());
             this.addCcuToList(lumenCcuBalanceModelSecond);
