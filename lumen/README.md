@@ -308,10 +308,10 @@ For small transactions, the rounding precision can be reduced to optimize profit
                                     .subtract(targetCurrencyBalanceForInputSecond), 6, RoundingMode.FLOOR);
                 }
 
-                var tempObtainTargetCcuBalance = obtainTargetCcuBalance;
+                var tempObtainSourceCcuBalance = obtainSourceCcuBalance;
                 var tempObtainTargetCcuBalanceFourth = obtainTargetCcuBalanceFourth;
                 var obtainTargetCcuBalanceFifth = Optional.of(sourceCcuBalance.add(obtainSourceCcuBalance).subtract(targetCcuBalance.add(obtainTargetCcuBalance)))
-                        .map(s -> isExchange ? s.add(targetCcuBalance.add(tempObtainTargetCcuBalance).multiply(new BigDecimal("0.1"))) : s)
+                        .map(s -> isExchange ? s.add(sourceCcuBalance.add(tempObtainSourceCcuBalance).multiply(new BigDecimal("0.1"))) : s)
                         .map(s -> s.max(BigDecimal.ZERO)
                                 .min(tempObtainTargetCcuBalanceFourth)
                                 .setScale(6, RoundingMode.FLOOR))
