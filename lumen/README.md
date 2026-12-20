@@ -148,14 +148,15 @@ For small transactions, the rounding precision can be reduced to optimize profit
     import java.util.List;
     import java.util.Optional;
 
-    @Getter
-    @Setter
-    @Accessors(chain = true)
     public class LumenContextCoreModel {
 
+        @Getter
         private List<LumenCcuBalanceModel> ccuBalanceList;
 
+        @Getter
         private LumenCurrencyModel usd;
+
+        @Getter
         private LumenCurrencyModel japan;
 
         public BigDecimal injectPair(BigDecimal sourceUsdCurrencyBalanceForInput, BigDecimal targetJapanCurrencyBalanceForInput) {
@@ -329,7 +330,7 @@ For small transactions, the rounding precision can be reduced to optimize profit
                         .add(obtainTargetCcuBalance);
                 var ccuBalanceOfBase = sourceCcuBalance.add(obtainSourceCcuBalance);
                 if (NumberUtil.isLess(totalCcuBalanceSecond, ccuBalanceOfBase.multiply(new BigDecimal(3)))) {
-                    // 3 - 1(1 + x)
+                    // 3 - 1/(1 + x)
                     var obtainTargetCcuBalanceSixth = ccuBalanceOfBase.multiply(ccuBalanceOfBase)
                             .divide(ccuBalanceOfBase
                                             .multiply(new BigDecimal(3))
