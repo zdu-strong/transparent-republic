@@ -16,11 +16,9 @@ Each citizen resides within their respective governance region.<br/>
 
 Voting for an incumbent National Supervisory Council member or canceling a vote for an incumbent National Supervisory Council member changes the voting weight immediately.<br/>
 
-Hold only four powers:<br/>
+Hold only three powers:<br/>
 
 ✅ The power to elect the National Supervisory Council and the Governance Region Supervisory Council.<br/>
-
-✅ The power to re-elect the National Supervisory Council and the Governance Region Supervisory Council.<br/>
 
 ✅ The power to create a governance region, and the court will review it afterward.<br/>
 
@@ -32,6 +30,8 @@ Hold only four powers:<br/>
 Consists of 300 members elected by citizens, a collective body with no single leader. Each member’s voting weight is equal to the total number of citizens who support them.<br/>
 
 Every day at 00:00, the top 300 individuals with the highest voting weight become National Supervisory Council members.<br/>
+
+When citizens vote for or withdraw their votes from incumbent members of the State Board of Supervisors, the voting weight of those members changes immediately.<br/>
 
 Wages are paid daily and disbursed by the nation.<br/>
 
@@ -54,6 +54,8 @@ Hold only two powers:<br/>
 Consists of 300 members elected by citizens, a collective body with no single leader. Each member’s voting weight is equal to the total number of citizens who support them.<br/>
 
 Every day at 00:00, the top 300 individuals with the highest voting weight become Governance Region Supervisory Council members.<br/>
+
+When citizens vote for or withdraw their votes from incumbent members of the State Board of Supervisors, the voting weight of those members changes immediately.<br/>
 
 Wages are paid daily and disbursed by the Governance Region.<br/>
 
